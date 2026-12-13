@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.C. BHOSALE – QUOTATION GENERATOR</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell no-print">
+    <header class="top-header">
+      <div class="header-brand">
+        <div class="brand-accent" aria-hidden="true"></div>
+        <div>
+          <h1>S.C. BHOSALE – QUOTATION GENERATOR</h1>
+          <p class="subtitle">Create professional quotations quickly and easily.</p>
+        </div>
+      </div>
+
+      <div class="action-bar" role="toolbar" aria-label="Quotation Actions">
+        <button type="button" id="btnNewQuotation" class="btn btn-secondary">
+          <span class="btn-icon" aria-hidden="true">+</span>
+          Create New Quotation
+        </button>
+        <button type="button" id="btnPreview" class="btn btn-secondary">
+          <span class="btn-icon" aria-hidden="true">&#128065;</span>
+          Preview Quotation
+        </button>
+        <button type="button" id="btnDownloadPdf" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">&#8681;</span>
+          Download PDF
+        </button>
+        <button type="button" id="btnDownloadPng" class="btn btn-accent">
+          <span class="btn-icon" aria-hidden="true">&#128444;</span>
+          Download PNG
+        </button>
+        <button type="button" id="btnPrint" class="btn btn-secondary">
+          <span class="btn-icon" aria-hidden="true">&#128424;</span>
+          Print Quotation
+        </button>
+        <button type="button" id="btnClear" class="btn btn-danger-outline">
+          Clear Form
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="editor-panel" aria-label="Quotation Form">
+        <div class="card">
+          <div class="card-header">
+            <h2>Customer Information</h2>
+          </div>
+          <div class="customer-grid">
+            <div class="field">
+              <label for="customerName">Customer Name</label>
+              <input
+                type="text"
+                id="customerName"
+                autocomplete="off"
+                placeholder="Enter customer full name"
+              />
+            </div>
+            <div class="field">
+              <label for="mobileNumber">Mobile Number</label>
+              <input
+                type="tel"
+                id="mobileNumber"
+                autocomplete="off"
+                placeholder="e.g. +91 98765 43210"
+              />
+            </div>
+            <div class="field">
+              <label for="quotationDate">Date</label>
+              <input type="date" id="quotationDate" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header card-header-row">
+            <div>
+              <h2>Quotation Items</h2>
+              <p class="card-hint" id="pageHint">Template fits 8 rows per page. Amount calculates automatically.</p>
+            </div>
+            <button type="button" id="btnAddRow" class="btn btn-small btn-secondary">
+              + Add Row
+            </button>
+          </div>
+
+          <div class="items-table-wrap">
+            <table class="items-input-table">
+              <thead>
+                <tr>
+                  <th class="col-num">#</th>
+                  <th class="col-list">List</th>
+                  <th class="col-rate">Rate / Unit</th>
+                  <th class="col-qty">Quantity</th>
+                  <th class="col-amount">Amount</th>
+                  <th class="col-action" aria-label="Remove"></th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+            <datalist id="rateUnitOptions">
+              <option value="sq.ft"></option>
+              <option value="sq.m"></option>
+              <option value="r.ft"></option>
+              <option value="cu.ft"></option>
+              <option value="nos"></option>
+              <option value="ltr"></option>
+              <option value="kg"></option>
+              <option value="bag"></option>
+              <option value="brass"></option>
+              <option value="day"></option>
+              <option value="job"></option>
+              <option value="L.S."></option>
+            </datalist>
+          </div>
+
+          <div class="total-bar">
+            <span class="total-label">TOTAL AMOUNT</span>
+            <span class="total-value" id="formTotalDisplay">Rs. 0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-panel" aria-label="Live Quotation Preview">
+        <div class="preview-header">
+          <div>
+            <h2>Live Template Preview</h2>
+            <p class="card-hint" id="previewPageInfo">Page 1 of 1 &bull; Exact Locked Letterhead</p>
+          </div>
+          <div class="preview-page-nav" id="previewPageNav" hidden>
+            <button type="button" id="btnPrevPage" class="btn btn-small btn-secondary">&larr;</button>
+            <span id="pageIndicator">1 / 1</span>
+            <button type="button" id="btnNextPage" class="btn btn-small btn-secondary">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="preview-stage-outer" id="livePreviewOuter">
+          <div class="preview-stage-sizer" id="livePreviewSizer">
+            <div class="sheet-page" id="liveSheetPage"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Full-screen Preview Modal -->
+  <div id="previewModal" class="modal no-print" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-toolbar">
+        <div>
+          <h2 id="modalTitle">Quotation Preview</h2>
+          <span class="modal-subtitle" id="modalPageCount">1 Page &bull; A4</span>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modalDownloadPdf" class="btn btn-primary">Download PDF</button>
+          <button type="button" id="modalDownloadPng" class="btn btn-accent">Download PNG</button>
+          <button type="button" id="modalPrint" class="btn btn-secondary">Print Quotation</button>
+          <button type="button" id="btnCloseModal" class="btn btn-secondary">Close</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalPreviewBody"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Container (only visible during @media print) -->
+  <div id="printContainer" class="print-only" aria-hidden="true"></div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
